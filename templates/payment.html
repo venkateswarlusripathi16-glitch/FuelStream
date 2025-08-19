@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Payment - Fuel Delivery Portal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-header text-center bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-credit-card me-2"></i>Payment
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Order Summary -->
+                    <div class="card bg-light mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-receipt me-2"></i>Order Summary</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-2">
+                                <div class="col-6"><strong>Fuel Type:</strong></div>
+                                <div class="col-6 text-end">{{ order_data.fuel_type.title() }}</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-6"><strong>Quantity:</strong></div>
+                                <div class="col-6 text-end">{{ order_data.quantity }} Liters</div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-6"><strong>Price per Liter:</strong></div>
+                                <div class="col-6 text-end">₹{{ "%.2f"|format(order_data.price_per_liter) }}</div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-6"><strong>Total Amount:</strong></div>
+                                <div class="col-6 text-end"><h5 class="text-success mb-0">₹{{ "%.2f"|format(order_data.total_amount) }}</h5></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Delivery Address -->
+                    <div class="card bg-light mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Delivery Address</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-0">{{ order_data.delivery_address }}</p>
+                            {% if order_data.notes %}
+                            <hr>
+                            <small class="text-muted">
+                                <strong>Special Instructions:</strong> {{ order_data.notes }}
+                            </small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Form -->
+                    <form method="POST" id="paymentForm">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            {{ form.payment_method.label(class="form-label") }}
+                            {{ form.payment_method(class="form-select" + (" is-invalid" if form.payment_method.errors else "")) }}
+                            {% if form.payment_method.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.payment_method.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Mock Payment Info -->
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Demo Payment:</strong> This is a mock payment system. 
+                            No real payment will be processed. Click "Complete Payment" to simulate a successful transaction.
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            {{ form.submit(class="btn btn-success btn-lg") }}
+                            <a href="{{ url_for('order_fuel') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Order
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Add loading animation on form submit
+document.getElementById('paymentForm').addEventListener('submit', function() {
+    const submitBtn = this.querySelector('button[type="submit"]');
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing Payment...';
+    submitBtn.disabled = true;
+});
+</script>
+{% endblock %}

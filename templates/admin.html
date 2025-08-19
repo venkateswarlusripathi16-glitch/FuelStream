@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Fuel Delivery Portal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</h2>
+        <span class="badge bg-primary">Admin Panel</span>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="row mb-5">
+        <div class="col-md-3 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                    <h3>{{ total_orders }}</h3>
+                    <p class="mb-0">Total Orders</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-dark">
+                <div class="card-body text-center">
+                    <i class="fas fa-clock fa-2x mb-2"></i>
+                    <h3>{{ pending_orders }}</h3>
+                    <p class="mb-0">Pending Orders</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <i class="fas fa-check-circle fa-2x mb-2"></i>
+                    <h3>{{ completed_orders }}</h3>
+                    <p class="mb-0">Completed Orders</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                    <i class="fas fa-users fa-2x mb-2"></i>
+                    <h3>{{ total_customers }}</h3>
+                    <p class="mb-0">Total Customers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Inventory Status -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-gas-pump me-2"></i>Fuel Inventory</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="text-center">
+                                <i class="fas fa-gas-pump fa-2x text-success mb-2"></i>
+                                <h4>{{ "%.0f"|format(petrol_inventory) }}</h4>
+                                <p class="text-muted">Petrol (Liters)</p>
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" style="width: {{ (petrol_inventory / 10000 * 100)|round }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center">
+                                <i class="fas fa-oil-can fa-2x text-warning mb-2"></i>
+                                <h4>{{ "%.0f"|format(diesel_inventory) }}</h4>
+                                <p class="text-muted">Diesel (Liters)</p>
+                                <div class="progress">
+                                    <div class="progress-bar bg-warning" style="width: {{ (diesel_inventory / 10000 * 100)|round }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Current Fuel Prices</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 text-center">
+                            <h4 class="text-success">₹{{ "%.2f"|format(petrol_price) }}</h4>
+                            <p class="text-muted">Petrol per Liter</p>
+                        </div>
+                        <div class="col-6 text-center">
+                            <h4 class="text-warning">₹{{ "%.2f"|format(diesel_price) }}</h4>
+                            <p class="text-muted">Diesel per Liter</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Orders -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-list me-2"></i>Recent Orders</h5>
+        </div>
+        <div class="card-body">
+            {% if recent_orders %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Fuel</th>
+                            <th>Quantity</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td><strong>#{{ order.id }}</strong></td>
+                            <td>{{ order.customer.username }}</td>
+                            <td>
+                                <i class="fas fa-{{ 'gas-pump' if order.fuel_type == 'petrol' else 'oil-can' }} me-1"></i>
+                                {{ order.fuel_type.title() }}
+                            </td>
+                            <td>{{ order.quantity }}L</td>
+                            <td>₹{{ "%.2f"|format(order.total_amount) }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if order.status == 'delivered' else 'warning' if order.status == 'delivering' else 'info' if order.status == 'confirmed' else 'secondary' }}">
+                                    {{ order.status.title() }}
+                                </span>
+                            </td>
+                            <td>{{ order.order_date.strftime('%d %b %Y') }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}" class="d-inline">
+                                    <div class="input-group input-group-sm">
+                                        <select name="status" class="form-select form-select-sm">
+                                            <option value="pending" {{ 'selected' if order.status == 'pending' else '' }}>Pending</option>
+                                            <option value="confirmed" {{ 'selected' if order.status == 'confirmed' else '' }}>Confirmed</option>
+                                            <option value="delivering" {{ 'selected' if order.status == 'delivering' else '' }}>Delivering</option>
+                                            <option value="delivered" {{ 'selected' if order.status == 'delivered' else '' }}>Delivered</option>
+                                            <option value="cancelled" {{ 'selected' if order.status == 'cancelled' else '' }}>Cancelled</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-4">
+                <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No Orders Yet</h5>
+                <p class="text-muted">Orders will appear here once customers start placing them.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

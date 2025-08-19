@@ -1,0 +1,170 @@
+/* Custom CSS for Fuel Delivery Portal */
+
+:root {
+    --fuel-primary: #1e3a8a;
+    --fuel-secondary: #f59e0b;
+    --fuel-success: #10b981;
+    --fuel-warning: #f59e0b;
+    --fuel-danger: #ef4444;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--fuel-primary) 0%, #3b82f6 100%);
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+/* Step Numbers */
+.step-number {
+    font-size: 1.5rem;
+}
+
+/* Card hover effects */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Progress bars for inventory */
+.progress {
+    height: 8px;
+    margin-top: 0.5rem;
+}
+
+/* Status badges styling */
+.badge {
+    font-size: 0.75rem;
+    padding: 0.4em 0.6em;
+}
+
+/* Form styling enhancements */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--fuel-primary);
+    box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+}
+
+/* Button enhancements */
+.btn-primary {
+    background-color: var(--fuel-primary);
+    border-color: var(--fuel-primary);
+}
+
+.btn-primary:hover {
+    background-color: #1e40af;
+    border-color: #1e40af;
+}
+
+.btn-warning {
+    background-color: var(--fuel-secondary);
+    border-color: var(--fuel-secondary);
+    color: #000;
+}
+
+.btn-warning:hover {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #000;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+        padding: 3rem 0;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .step-number {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 1.2rem;
+    }
+}
+
+/* Loading spinner for forms */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Table responsive enhancements */
+.table-responsive {
+    border-radius: 0.375rem;
+}
+
+/* Alert styling */
+.alert {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+/* Footer styling */
+footer {
+    margin-top: auto;
+}
+
+/* Navigation enhancements */
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+/* Order cards in history */
+.card-header {
+    font-weight: 500;
+}
+
+/* Input group styling */
+.input-group-text {
+    background-color: var(--bs-secondary-bg);
+    border-color: var(--bs-border-color);
+}
+
+/* Custom spacing */
+.py-5 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+}
+
+/* Dashboard stats cards */
+.card-body i {
+    opacity: 0.8;
+}
+
+/* Fuel type icons */
+.fas.fa-gas-pump,
+.fas.fa-oil-can {
+    color: var(--fuel-primary);
+}
+
+/* Success and warning text colors */
+.text-success {
+    color: var(--fuel-success) !important;
+}
+
+.text-warning {
+    color: var(--fuel-warning) !important;
+}
+
+/* Custom background for price display */
+.bg-light {
+    background-color: var(--bs-gray-100) !important;
+}
+
+/* Inventory progress bars */
+.progress-bar.bg-success {
+    background-color: var(--fuel-success) !important;
+}
+
+.progress-bar.bg-warning {
+    background-color: var(--fuel-warning) !important;
+}

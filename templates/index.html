@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-gas-pump me-3"></i>
+                    Fuel Delivered to Your Doorstep
+                </h1>
+                <p class="lead mb-4">
+                    Skip the gas station. Order petrol or diesel online and get it delivered anywhere, anytime.
+                </p>
+                {% if not current_user.is_authenticated %}
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </a>
+                </div>
+                {% else %}
+                {% if not current_user.is_admin %}
+                <a href="{{ url_for('order_fuel') }}" class="btn btn-warning btn-lg">
+                    <i class="fas fa-shopping-cart me-2"></i>Order Fuel Now
+                </a>
+                {% endif %}
+                {% endif %}
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-truck display-1 text-warning"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Current Fuel Prices -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-chart-line me-2"></i>Current Fuel Prices
+        </h2>
+        <div class="row justify-content-center">
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-gas-pump fa-3x text-success mb-3"></i>
+                        <h4>Petrol</h4>
+                        <h3 class="text-success">₹{{ "%.2f"|format(petrol_price) }}</h3>
+                        <p class="text-muted">per liter</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-oil-can fa-3x text-warning mb-3"></i>
+                        <h4>Diesel</h4>
+                        <h3 class="text-warning">₹{{ "%.2f"|format(diesel_price) }}</h3>
+                        <p class="text-muted">per liter</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-dark">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-star me-2"></i>Why Choose FuelDirect?
+        </h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                    <h5>24/7 Service</h5>
+                    <p class="text-muted">Order fuel anytime, anywhere. We deliver round the clock.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                    <h5>Secure Payments</h5>
+                    <p class="text-muted">Multiple payment options with bank-level security.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-map-marker-alt fa-3x text-warning mb-3"></i>
+                    <h5>Real-time Tracking</h5>
+                    <p class="text-muted">Track your fuel delivery in real-time from order to doorstep.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it Works -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-cogs me-2"></i>How It Works
+        </h2>
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="text-center">
+                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">1</span>
+                    </div>
+                    <h6>Choose Fuel Type</h6>
+                    <p class="text-muted small">Select petrol or diesel and enter quantity</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="text-center">
+                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">2</span>
+                    </div>
+                    <h6>Enter Address</h6>
+                    <p class="text-muted small">Provide your delivery location details</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="text-center">
+                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">3</span>
+                    </div>
+                    <h6>Make Payment</h6>
+                    <p class="text-muted small">Pay securely using your preferred method</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="text-center">
+                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <span class="fw-bold">4</span>
+                    </div>
+                    <h6>Get Delivered</h6>
+                    <p class="text-muted small">Receive fuel at your doorstep with tracking</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
